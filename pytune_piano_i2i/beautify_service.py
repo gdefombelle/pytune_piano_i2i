@@ -109,7 +109,7 @@ EmailSender = Callable[[str, str, str, bool], None]
 
 
 @db.ensure_db_initialized
-async def run_piano_beautify_service(
+async def run_piano_beautify_tasks(
     session_id: str,
     user: User,
     style: str = "nocturne romantique",

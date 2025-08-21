@@ -1,5 +1,5 @@
 [tool.poetry]
-name = "pytune_piano_i2i"
+name = "pytune-piano-i2i"                 # distribution en kebab-case
 version = "0.1.0"
 description = "Core package for piano beautification and analysis"
 authors = ["Gabriel de Fombelle <gabriel.de.fombelle@gmail.com>"]
@@ -8,15 +8,30 @@ readme = "README.md"
 packages = [{ include = "pytune_piano_i2i" }]
 
 [tool.poetry.dependencies]
-python = "^3.12.3"
-# dépendances communes
-pillow = "^10.4.0"
-opencv-python = "^4.10.0"
-# dépendances internes
-simple_logger = { path = "../../packages/simple_logger" }
-pytune_helpers = { path = "../../packages/pytune_helpers" }
-pytune_configuration = { path = "../../packages/pytune_configuration" }
+python = ">=3.12,<3.13"
+
+# Images — aligne avec tout le monorepo
+pillow = ">=11.2.1,<12"
+
+# --- Dépendances internes (mode DEV) ---
+# (en PROD, tu basculeras via switch_env.py vers git/tags ou versions publiées)
+simple-logger         = { path = "../../packages/simple_logger",         develop = true }
+pytune-helpers        = { path = "../../packages/pytune_helpers",        develop = true }
+pytune-configuration  = { path = "../../packages/pytune_configuration",  develop = true }
+pytune-llm            = { path = "../../packages/pytune_llm",            develop = true }
+pytune-data           = { path = "../../packages/pytune_data",           develop = true }
+
+# (si tu réactives OpenCV : prends une borne stable)
+# opencv-python = "^4.10.0.84"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.2.0"
+pytest-asyncio = "^0.23.8"
+ruff = "^0.6.8"
+mypy = "^1.11.1"
+black = "^24.8.0"
+isort = "^5.13.2"
 
 [build-system]
-requires = ["poetry-core"]
+requires = ["poetry-core>=1.9.0"]
 build-backend = "poetry.core.masonry.api"
