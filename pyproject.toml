@@ -16,7 +16,7 @@ pillow = ">=11.2.1,<12"
 # --- Dépendances internes (mode DEV) ---
 # (en PROD, tu basculeras via switch_env.py vers git/tags ou versions publiées)
 simple-logger         = { path = "../../packages/simple_logger",         develop = true }
-pytune-helpers        = { path = "../../packages/pytune_helpers",        develop = true }
+pytune-helpers-images = { path = "../../packages/pytune_helpers_images",        develop = true }
 pytune-configuration  = { path = "../../packages/pytune_configuration",  develop = true }
 pytune-llm            = { path = "../../packages/pytune_llm",            develop = true }
 pytune-data           = { path = "../../packages/pytune_data",           develop = true }

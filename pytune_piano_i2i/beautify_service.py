@@ -9,11 +9,12 @@ from pytune_data.models import PianoIdentificationSession, User, UserPianoModel
 from pytune_data.piano_data_service import get_upm_by_session
 
 # utilitaires EXIF/geo que tu as déjà
-from pytune_helpers.exif_gps import (
+from pytune_helpers_images.exif_gps import (
     extract_gps_from_exifread,
     get_city_country_from_image,
     reverse_geocode_from_gps,
 )
+
 
 # petit logger maison (ou remplace par ton simple_logger)
 try:
