@@ -105,7 +105,7 @@ def pick_city_country_from_session_or_user(
 PromptRenderer = Callable[[str, Dict[str, Any]], str]
 # signature: render_prompt_template(agent_name, context) -> str
 
-EmailSender = Callable[[str, str, str, bool], None]
+EmailSender = Callable[[str, str, str, bool], Any]
 # signature: send_email(to_email, subject, body, is_html)
 
 
