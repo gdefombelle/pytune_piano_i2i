@@ -131,6 +131,7 @@ async def run_piano_beautify_tasks(
     email_html_renderer: Callable[[Dict[str, Any]], str] | None = None,
     send_email: EmailSender | None = None,
     reporter=None,
+    recipient_email: Optional[str] = None,
 ) -> Dict[str, Any]:
     """
     Piano Beautify Service (domain-pure)
@@ -220,6 +221,7 @@ async def run_piano_beautify_tasks(
     session.extra_data = extra
     await session.save(update_fields=["extra_data"])
 
+    resolved_email = recipient_email or user.email
     # Email (non bloquant)
     if email_html_renderer and send_email:
         html = email_html_renderer({
@@ -235,7 +237,7 @@ async def run_piano_beautify_tasks(
         try:
             await _send_email_async(
                 send_email,
-                user.email,
+                resolved_email,
                 "🎁 Your Piano Image, Sublimed by PyTune",
                 html,
             )
