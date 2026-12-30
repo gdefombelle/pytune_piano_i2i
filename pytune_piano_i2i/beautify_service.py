@@ -121,6 +121,12 @@ EmailSender = Callable[[str, str, str, bool], Any]
 # MAIN SERVICE
 # ─────────────────────────────────────────────────────────────
 
+IMAGE_SUBJECT = {
+    "fr": "🎁 L’image de votre piano sublimée par PyTune",
+    "en": "🎁 Your Piano Image, Sublimed by PyTune",
+}
+
+
 @db.ensure_db_initialized
 async def run_piano_beautify_tasks(
     session_id: str,
@@ -132,6 +138,7 @@ async def run_piano_beautify_tasks(
     send_email: EmailSender | None = None,
     reporter=None,
     recipient_email: Optional[str] = None,
+    lang: str = "en",
 ) -> Dict[str, Any]:
     """
     Piano Beautify Service (domain-pure)
@@ -238,7 +245,7 @@ async def run_piano_beautify_tasks(
             await _send_email_async(
                 send_email,
                 resolved_email,
-                "🎁 Your Piano Image, Sublimed by PyTune",
+                IMAGE_SUBJECT.get(lang, IMAGE_SUBJECT["en"]),
                 html,
             )
         except Exception as e:
